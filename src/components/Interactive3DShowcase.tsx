@@ -228,13 +228,14 @@ export const Interactive3DShowcase: React.FC<Interactive3DShowcaseProps> = ({
           className="absolute bottom-[11%] right-0 top-[14%] z-20 w-[6%]"
         />
 
-        {/* Top Compact Category Bar (Anchored 12px above the 14% top edge of the cyan frame — zero overlap at 1280x800, 1440x900, and 2560x1440!) */}
+        {/* Top Compact Category Bar (Anchored 12px directly above the 14% top edge of the cyan frame on 1080p, 1440p, and all heights!) */}
         <div
           onMouseEnter={() => {
             setIsInsideFrame(false);
             setCursor('pill', 'SCROLL PAGE');
           }}
-          className="pointer-events-auto absolute inset-x-0 bottom-[calc(86%+12px)] z-30 mx-auto flex w-full items-center justify-between gap-3 px-[6%]"
+          style={{ bottom: 'calc(86% + 12px)' }}
+          className="pointer-events-auto absolute inset-x-0 z-30 mx-auto flex w-full items-center justify-between gap-3 px-[6%]"
         >
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.18em] text-[#3ce6d8] uppercase">
