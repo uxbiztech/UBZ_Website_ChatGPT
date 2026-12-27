@@ -22,6 +22,7 @@ const MENU_ITEMS = [
   { stage: 2, num: '03', title: 'Identity', sub: 'UXBIZTECH Signature' },
   { stage: 3, num: '04', title: 'Intro & Manifesto', sub: 'Artist AI × Digital Nomad' },
   { stage: 5, num: '05', title: 'Agency Pillars', sub: 'Artist · AI · Nomad' },
+  { stage: 6, num: '06', title: 'Interactive & 3D Web', sub: '3D Car · 실시간 웹 구현' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -96,7 +97,8 @@ export const Header: React.FC<HeaderProps> = ({
               {activeStage === 1 && '02 · DATA'}
               {activeStage === 2 && '03 · IDENTITY'}
               {(activeStage === 3 || activeStage === 4) && '04 · INTRO / ARTIST AI'}
-              {activeStage >= 5 && '05 · AGENCY PILLARS'}
+              {activeStage === 5 && '05 · AGENCY PILLARS'}
+              {activeStage >= 6 && '06 · INTERACTIVE & 3D WEB'}
             </span>
           </div>
 

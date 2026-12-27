@@ -4,7 +4,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUp, Compass, Cpu, Sparkles } from 'lucide-react';
+import { ArrowDown, Compass, Cpu, Sparkles } from 'lucide-react';
 import { useCursor } from '../context/CursorContext';
 import { Magnetic } from './Magnetic';
 import { InquiryBanner } from './InquiryBanner';
@@ -17,7 +17,6 @@ interface AgencyPillarsSectionProps {
   activeIndex: number;
   onSelectCard: (index: number) => void;
   onEnterDeck: (cardIndex?: number) => void;
-  onBackToOcean: () => void;
   paused?: boolean;
 }
 
@@ -103,7 +102,6 @@ export const AgencyPillarsSection: React.FC<AgencyPillarsSectionProps> = ({
   activeIndex,
   onSelectCard,
   onEnterDeck,
-  onBackToOcean,
   paused = false,
 }) => {
   const leadBlockRef = useRef<HTMLDivElement>(null);
@@ -627,33 +625,6 @@ export const AgencyPillarsSection: React.FC<AgencyPillarsSectionProps> = ({
                 </motion.article>
               );
             })}
-          </div>
-        </div>
-      </div>
-
-      {/* ============================================================
-          CLOSING ARCHITECTURAL STRIP (Room for Floating CTA Pill)
-         ============================================================ */}
-      <div className="border-t border-[#090e14]/12 bg-[#f4f4f0]">
-        <div className="mx-auto flex max-w-[1620px] flex-col items-center justify-between gap-6 px-[var(--side)] pb-28 pt-10 text-xs md:flex-row">
-          <div className="flex items-center gap-3 font-mono font-bold tracking-[0.14em] text-[#090e14]/60 uppercase">
-            <span className="h-2 w-2 rounded-full bg-[#0b7a80]" />
-            <span>CHAPTER 02 COMPLETE · AGENCY PILLARS</span>
-          </div>
-
-          <Magnetic strength={0.38} cursorVariant="pointer">
-            <button
-              type="button"
-              onClick={onBackToOcean}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#090e14]/25 bg-white px-5 py-2.5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#090e14] uppercase transition-all duration-300 hover:border-[#090e14] hover:bg-[#090e14] hover:text-[#3ce6d8]"
-            >
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-              <span>Back to Ocean</span>
-            </button>
-          </Magnetic>
-
-          <div className="font-mono font-bold tracking-[0.14em] text-[#090e14]/45 uppercase">
-            NEXT · 03 CAPABILITIES →
           </div>
         </div>
       </div>

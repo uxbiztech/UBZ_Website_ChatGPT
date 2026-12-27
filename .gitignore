@@ -12,7 +12,11 @@ dist/
 .env
 .env*.local
 
+# Standalone demo/reference clones
+demos/
+
 # Logs & OS files
 *.log
+*.tsbuildinfo
 .DS_Store
 Thumbs.db

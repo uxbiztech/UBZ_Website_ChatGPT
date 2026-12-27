@@ -581,6 +581,11 @@
   animation: idleProgressFill 2s linear forwards;
 }
 
+.cap-idle-progress {
+  transform-origin: left center;
+  animation: idleProgressFill 2.8s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

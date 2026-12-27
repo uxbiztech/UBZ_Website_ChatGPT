@@ -11,6 +11,7 @@ import { Header } from './Header';
 import { OpeningOcean } from './OpeningOcean';
 import { IntroManifestoSection } from './IntroManifestoSection';
 import { AgencyPillarsSection } from './AgencyPillarsSection';
+import { Interactive3DShowcase } from './Interactive3DShowcase';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +80,13 @@ function computePageStops(): PageStop[] {
     pushStop('pillars-deck', deckEl.getBoundingClientRect().top + window.scrollY, 1.15);
   }
 
-  // 8: Chapter 02 Closing Strip
+  // 8: Section 3 — Interactive & 3D Web Live Showcase (3D Car: Halcyon · Neon Garage)
+  const capEl = document.getElementById('section-capabilities');
+  if (capEl) {
+    pushStop('capabilities', capEl.getBoundingClientRect().top + window.scrollY, 1.15);
+  }
+
+  // 9: Chapter 03 Closing Strip
   if (maxScroll > 0) {
     pushStop('chapter-closing', maxScroll, 0.95);
   }
@@ -101,6 +108,7 @@ export const HomeExperience: React.FC = () => {
   const [oceanStage, setOceanStage] = useState(0);
   const [inIntroSection, setInIntroSection] = useState(false);
   const [inPillarsSection, setInPillarsSection] = useState(false);
+  const [inCapabilitiesSection, setInCapabilitiesSection] = useState(false);
   const [inDarkTheater, setInDarkTheater] = useState(false);
   const [pillarIndex, setPillarIndex] = useState(0);
 
@@ -188,10 +196,28 @@ export const HomeExperience: React.FC = () => {
         const rect = pillarsEl.getBoundingClientRect();
         setInPillarsSection(rect.top < window.innerHeight * 0.45);
       }
+      const capEl = document.getElementById('section-capabilities');
+      if (capEl) {
+        const rect = capEl.getBoundingClientRect();
+        setInCapabilitiesSection(rect.top < window.innerHeight * 0.45);
+      }
     };
 
     lenis.on('scroll', updateSectionFlags);
     window.addEventListener('scroll', updateSectionFlags, { passive: true });
+    updateSectionFlags();
+
+    const capObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInCapabilitiesSection(entry.isIntersecting && entry.intersectionRatio >= 0.35);
+        }
+      },
+      { threshold: [0.1, 0.35, 0.65] }
+    );
+    const capTarget = document.getElementById('section-capabilities');
+    if (capTarget) capObserver.observe(capTarget);
 
     const tick = (time: number) => {
       lenis.raf(time * 1000);
@@ -324,6 +350,7 @@ export const HomeExperience: React.FC = () => {
     window.addEventListener('resize', onResize);
 
     return () => {
+      capObserver.disconnect();
       window.clearTimeout(wheelResetTimer);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
@@ -371,6 +398,7 @@ export const HomeExperience: React.FC = () => {
       const introEl = document.getElementById('section-intro');
       const inquiryLeadEl = document.getElementById('inquiry-pillars-intro');
       const deckEl = document.getElementById('section-pillars-deck');
+      const capEl = document.getElementById('section-capabilities');
 
       let targetY = 0;
 
@@ -386,6 +414,8 @@ export const HomeExperience: React.FC = () => {
       } else if (stage === 5 && deckEl) {
         handleSelectPillarCard(0);
         targetY = deckEl.getBoundingClientRect().top + window.scrollY;
+      } else if (stage === 6 && capEl) {
+        targetY = capEl.getBoundingClientRect().top + window.scrollY;
       }
 
       glideToY(targetY, 1.35);
@@ -393,7 +423,15 @@ export const HomeExperience: React.FC = () => {
     [glideToY, handleSelectPillarCard]
   );
 
-  const activeStage = inPillarsSection ? 5 : inIntroSection ? 3 : oceanStage;
+  const activeStage = inCapabilitiesSection
+    ? 6
+    : inPillarsSection
+      ? 5
+      : inIntroSection
+        ? 3
+        : oceanStage;
+
+  const isDarkSurface = inDarkTheater || inCapabilitiesSection;
 
   return (
     <CursorProvider>
@@ -407,7 +445,7 @@ export const HomeExperience: React.FC = () => {
           onToggleMenu={setMenuOpen}
           activeStage={activeStage}
           inIntroSection={inIntroSection}
-          inDarkTheater={inDarkTheater}
+          inDarkTheater={isDarkSurface}
           onNavigateStage={handleNavigateStage}
         />
 
@@ -425,8 +463,13 @@ export const HomeExperience: React.FC = () => {
             activeIndex={pillarIndex}
             onSelectCard={handleSelectPillarCard}
             onEnterDeck={handleEnterDeck}
-            onBackToOcean={() => handleNavigateStage(0)}
             paused={menuOpen}
+          />
+
+          {/* Section 3 — Interactive & 3D Web (3D Car: Halcyon · Neon Garage + Tech Specs) */}
+          <Interactive3DShowcase
+            onInquiryClick={() => handleNavigateStage(4)}
+            onBackToOcean={() => handleNavigateStage(0)}
           />
         </main>
       </div>
