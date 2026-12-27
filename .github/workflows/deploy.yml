@@ -1,0 +1,37 @@
+name: Deploy to UBZ_Website_ChatGPT
+on:
+  push:
+    branches: [ main ]
+concurrency:
+  group: deploy-ubz-website
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 43.200.145.58
+          username: deploy
+          key: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          port: 22
+          command_timeout: 20m
+          script: |
+            cd /var/www/projects/UBZ_Website_ChatGPT || exit 1
+            git fetch origin || exit 1
+            git reset --hard origin/main || exit 1
+            export NVM_DIR="$HOME/.nvm"
+            . "$NVM_DIR/nvm.sh"
+            nvm use v22.18.0 >/dev/null || exit 1
+            BUILT=0
+            if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+              if npm ci --no-audit --no-fund && npm run build; then BUILT=1; else echo "package-lock.json 기준 설치·빌드 실패 → lock 무시하고 재설치"; fi
+            fi
+            if [ "$BUILT" != "1" ]; then
+              rm -rf node_modules
+              npm install --no-audit --no-fund --no-package-lock || exit 1
+              npm run build || exit 1
+            fi
+            /home/deploy/.nvm/versions/node/v22.18.0/bin/pm2 startOrReload /home/deploy/.config/ubz-website/ecosystem.config.cjs || exit 1
+            echo "Deployed: $(git log --oneline -1)"
