@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Next.js build artifacts
+.next/
+out/
+
+# Legacy Vite build output
+dist/
+
+# Environment variables & secrets (Firebase / AWS keys)
+.env
+.env*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

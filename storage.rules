@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Publicly viewable portfolio media; authenticated admins can upload/modify
+    match /portfolios/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.resource.size < 15 * 1024 * 1024;
+    }
+
+    // Optional inquiry attachments (max 10 MB); admin-only read
+    match /inquiries/{allPaths=**} {
+      allow create: if request.resource.size < 10 * 1024 * 1024;
+      allow read, delete: if request.auth != null;
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
